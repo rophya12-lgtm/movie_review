@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Movie Review</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px 0;
+      background: linear-gradient(135deg, #17171c, #30243a);
+    }
+
+    .card {
+      width: min(440px, calc(100% - 40px));
+      box-sizing: border-box;
+      padding: 28px;
+      border: 1px solid #ffffff18;
+      border-radius: 16px;
+      background: #24242d;
+      box-shadow: 0 16px 40px #00000055;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 28px;
+    }
+
+    .intro, .note {
+      color: #b9b4c2;
+      line-height: 1.5;
+    }
+
+    .note {
+      margin: 16px 0 0;
+      font-size: 13px;
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #e8e4ed;
+      font-size: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 11px 12px;
+      border: 1px solid #ffffff2b;
+      border-radius: 8px;
+      background: #191920;
+      color: #fff;
+      font: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: 2px solid #b89af7;
+      outline-offset: 2px;
+    }
+
+    button {
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #9b78e8;
+      color: #17121e;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #b49af1;
+    }
+
+    .message {
+      min-height: 20px;
+      margin: 14px 0 0;
+      color: #ff9a9a;
+    }
+
+    .review-result {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #ffffff24;
+    }
+
+    .detail {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin: 12px 0;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ffffff12;
+    }
+
+    .detail:last-child {
+      border-bottom: 0;
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      color: #b9b4c2;
+    }
+
+    .rating {
+      color: #ffd166;
+      letter-spacing: 2px;
+    }
+
+    .secondary-button {
+      margin-top: 18px;
+      background: #ffffff1a;
+      color: #fff;
+    }
+
+    .secondary-button:hover {
+      background: #ffffff2b;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .section-heading h1 {
+      margin-bottom: 10px;
+    }
+
+    .section-heading .secondary-button {
+      flex: 0 0 auto;
+      margin-top: 0;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <section id="login-section">
+      <h1>Movie Review</h1>
+      <p class="intro">Use the demo login to submit a movie review.</p>
+      <p class="note">Username: <strong>reviewer</strong> · Password: <strong>movie123</strong></p>
+
+      <form id="login-form">
+        <label>
+          Username
+          <input id="username" name="username" autocomplete="username" required>
+        </label>
+        <label>
+          Password
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit">Log in</button>
+      </form>
+      <p id="login-message" class="message" role="alert"></p>
+    </section>
+
+    <section id="review-section" hidden>
+      <div class="section-heading">
+        <h1>Write a Review</h1>
+        <button id="logout-button" class="secondary-button" type="button">Log out</button>
+      </div>
+      <p class="intro">Enter your details and rate a movie.</p>
+
+      <form id="review-form">
+        <label>
+          Name
+          <input name="name" autocomplete="name" required>
+        </label>
+        <label>
+          Gender
+          <select name="gender" required>
+            <option value="" selected disabled>Select gender</option>
+            <option>Female</option>
+            <option>Male</option>
+            <option>Non-binary</option>
+            <option>Prefer not to say</option>
+          </select>
+        </label>
+        <label>
+          Movie name
+          <input name="movie" required>
+        </label>
+        <label>
+          Star rating
+          <select name="rating" required>
+            <option value="" selected disabled>Select a rating</option>
+            <option value="1">1 star</option>
+            <option value="2">2 stars</option>
+            <option value="3">3 stars</option>
+            <option value="4">4 stars</option>
+            <option value="5">5 stars</option>
+          </select>
+        </label>
+        <button type="submit">Submit review</button>
+      </form>
+      <p id="review-message" class="message" role="status"></p>
+      <section id="review-result" class="review-result" aria-live="polite" hidden>
+        <h2>Review submitted</h2>
+        <div class="detail"><span class="detail-label">Name</span><strong id="result-name"></strong></div>
+        <div class="detail"><span class="detail-label">Gender</span><strong id="result-gender"></strong></div>
+        <div class="detail"><span class="detail-label">Movie name</span><strong id="result-movie"></strong></div>
+        <div class="detail"><span class="detail-label">Star rating</span><strong id="result-rating" class="rating"></strong></div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const loginSection = document.getElementById("login-section");
+    const reviewSection = document.getElementById("review-section");
+    const loginMessage = document.getElementById("login-message");
+    const reviewMessage = document.getElementById("review-message");
+    const reviewResult = document.getElementById("review-result");
+    const loginForm = document.getElementById("login-form");
+
+    async function apiRequest(path, options) {
+      const requestOptions = options || {};
+      const headers = requestOptions.body
+        ? { "Content-Type": "application/json" }
+        : {};
+      const response = await fetch(path, {
+        credentials: "same-origin",
+        ...requestOptions,
+        headers
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error || "Request failed.");
+      }
+      return data;
+    }
+
+    loginForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      loginMessage.textContent = "";
+      const loginButton = event.currentTarget.querySelector("button[type='submit']");
+      loginButton.disabled = true;
+      const formData = new FormData(event.currentTarget);
+      const username = formData.get("username").toString().trim();
+      const password = formData.get("password").toString();
+
+      try {
+        loginButton.textContent = "Connecting...";
+        await apiRequest("/api/login", {
+          method: "POST",
+          body: JSON.stringify({ username, password })
+        });
+        loginSection.hidden = true;
+        reviewSection.hidden = false;
+      } catch (error) {
+        loginMessage.textContent = error.message;
+      } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Log in";
+      }
+    });
+
+    document.getElementById("review-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      reviewMessage.textContent = "";
+      const submitButton = event.currentTarget.querySelector("button[type='submit']");
+      submitButton.disabled = true;
+      submitButton.textContent = "Submitting...";
+
+      const formData = new FormData(event.currentTarget);
+      const name = formData.get("name").toString().trim();
+      const gender = formData.get("gender").toString();
+      const movie = formData.get("movie").toString().trim();
+      const rating = Number(formData.get("rating"));
+      try {
+        await apiRequest("/api/reviews", {
+          method: "POST",
+          body: JSON.stringify({ name, gender, movie, rating })
+        });
+        const stars = "★".repeat(rating) + "☆".repeat(5 - rating);
+        document.getElementById("result-name").textContent = name;
+        document.getElementById("result-gender").textContent = gender;
+        document.getElementById("result-movie").textContent = movie;
+        document.getElementById("result-rating").textContent = stars + " (" + rating + "/5)";
+        document.getElementById("result-rating").setAttribute("aria-label", rating + " out of 5 stars");
+        reviewResult.hidden = false;
+        reviewMessage.textContent = "Your review was saved.";
+      } catch (error) {
+        reviewMessage.textContent = "Could not save your review: " + error.message;
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit review";
+      }
+    });
+
+    document.getElementById("logout-button").addEventListener("click", async () => {
+      try {
+        await apiRequest("/api/logout", { method: "POST" });
+        reviewSection.hidden = true;
+        loginSection.hidden = false;
+        document.getElementById("login-form").reset();
+        document.getElementById("review-form").reset();
+        reviewResult.hidden = true;
+        reviewMessage.textContent = "";
+        loginMessage.textContent = "";
+      } catch (error) {
+        reviewMessage.textContent = "Could not log out: " + error.message;
+      }
+    });
+
+    apiRequest("/api/session")
+      .then((data) => {
+        if (data.authenticated) {
+          loginSection.hidden = true;
+          reviewSection.hidden = false;
+        }
+      })
+      .catch((error) => {
+        loginMessage.textContent = "Could not reach the Python backend. Start it with `python app.py` and open http://127.0.0.1:5000.";
+      });
+  </script>
+</body>
+</html>
