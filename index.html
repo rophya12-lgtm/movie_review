@@ -331,7 +331,7 @@
         }
       })
       .catch((error) => {
-        loginMessage.textContent = "Could not reach the Python backend. Start it with `python app.py` and open http://127.0.0.1:5000.";
+        loginMessage.textContent = "Could not reach the backend. Check that the Render service is deployed and the Netlify API proxy is configured.";
       });
   </script>
 </body>
