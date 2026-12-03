@@ -189,4 +189,4 @@ if __name__ == "__main__":
         raise SystemExit("Set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in .env before starting.")
     if not os.getenv("FLASK_SECRET_KEY") or os.getenv("FLASK_SECRET_KEY") == "replace-this":
         raise SystemExit("Set FLASK_SECRET_KEY in .env to a random secret value before starting.")
-    app.run(host="127.0.0.1", port=int(os.getenv("PORT", "5000")), debug=False)
+    app.run(host="0.0.0.0", port=int(os.getenv("PORT", "10000")), debug=False)
